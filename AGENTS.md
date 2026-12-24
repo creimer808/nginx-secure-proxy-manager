@@ -3,6 +3,30 @@
 Instructions for AI coding agents (Claude Code, Codex, Cursor, Copilot, Gemini, etc.)
 working in this repository. Humans are welcome to read it too.
 
+## This is a fork: never write to upstream
+
+This repository is **Nginx Secure Proxy Manager**, `creimer808/nginx-secure-proxy-manager`.
+It is a fork of `NginxProxyManager/nginx-proxy-manager` ("upstream"). Upstream is
+**read-only** for us. This section overrides anything below that says otherwise.
+
+- **Never create or change anything on upstream.** No pull requests, issues, comments,
+  reviews, reactions or pushes, even to report or fix a bug that exists there. Only the
+  repository owner does that, by hand.
+- **Pull requests stay inside this fork.** GitHub tools often default to a fork's parent,
+  so always name the repository:
+
+  ```bash
+  gh pr create -R creimer808/nginx-secure-proxy-manager --base development --head <branch>
+  ```
+
+- **Pass `-R creimer808/nginx-secure-proxy-manager` to every `gh` command that writes.**
+  Don't use a tool that can't be told which repository to target.
+- **Check the result.** The URL must start with
+  `https://github.com/creimer808/nginx-secure-proxy-manager/`. If it doesn't, stop and
+  tell the owner straight away.
+- **Reading upstream is fine**: fetching releases, and viewing its code, issues and PRs.
+  Upstream updates come in by following [UPSTREAM.md](UPSTREAM.md).
+
 ## Project goal
 
 Nginx Proxy Manager exists to make HTTP proxying and SSL termination easy for the
@@ -15,7 +39,7 @@ asked for are easy to spot as AI slop and will be closed.
 ## Before you start: research
 
 - Read the git history (`git log`, `git log -p <path>`) for the files you are
-  touching, and look at merged PRs on GitHub
+  touching. For inherited code, upstream's merged PRs are useful to read
   (https://github.com/NginxProxyManager/nginx-proxy-manager/pulls?q=is%3Apr+is%3Amerged)
   to understand why the code is the way it is before you plan a change.
 - Check for existing issues and open PRs that already cover the same work.
@@ -117,16 +141,16 @@ Tests must be written in the language and framework of the folder they belong to
 
 ## CI
 
-- GitHub Actions are **not** used in this project. Don't add workflows.
-- CI runs on Jenkins at https://ci.nginxproxymanager.com.
-- Every submitted PR gets the full Jenkins test suite. If it passes, a Docker
-  image built from the PR is commented on the PR.
-- The submitter is expected to test that image themselves. Commenting on the PR
-  with what you tested and found is highly recommended and speeds up review.
+- CI runs on GitHub Actions in this fork, in `.github/workflows/container-image.yml`.
+  Upstream's Jenkins is not used. Don't add workflows.
+- It runs on PRs into `master` and on pushes to `development`, `master` and `v*.*.*` tags.
+- Pushing to `development` or `master`, or pushing a version tag, **publishes container
+  images**. Only do it when the owner asks.
 
 ## Commits and pull requests
 
-- Default branch is `develop`. Branch from it and target it in PRs.
+- Branch from `development` and target it in PRs. `development` is then merged into
+  `master`, the default branch, through a PR. Both are branches of this fork.
 - Commit message format:
 
   ```

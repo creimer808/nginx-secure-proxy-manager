@@ -17,6 +17,20 @@ The sources are deliberately separate:
 
 Do not use an upstream `v2.x` tag as an NSPM release tag. NSPM releases use tags such as `v0.1.2`.
 
+## One-way relationship
+
+Updates only flow **from** upstream **into** this fork. Nothing from this repository is pushed or submitted to upstream: no branches, pull requests, issues, or comments.
+
+Run this once in every clone, so that upstream can be fetched but not pushed to, and `gh` targets this fork instead of its parent:
+
+```bash
+git remote get-url upstream >/dev/null 2>&1 || git remote add upstream https://github.com/NginxProxyManager/nginx-proxy-manager.git
+git remote set-url --push upstream DISABLED-never-push-to-upstream
+gh repo set-default creimer808/nginx-secure-proxy-manager
+```
+
+These settings are local to a clone and are not stored in the repository. Sync pull requests also stay inside this fork: open them with `gh pr create -R creimer808/nginx-secure-proxy-manager`.
+
 ## Sync procedure
 
 1. Fetch the `upstream` remote and identify the next stable upstream release tag.
